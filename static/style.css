@@ -1,0 +1,53 @@
+body {
+    font-family: 'Segoe UI';
+    background: #121212;
+    color: white;
+    text-align: center;
+}
+
+.summary {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px;
+}
+
+.card {
+    padding: 15px;
+    border-radius: 10px;
+    width: 150px;
+}
+
+.income { background: green; }
+.expense { background: red; }
+.balance { background: blue; }
+
+table {
+    width: 85%;
+    margin: auto;
+    border-collapse: collapse;
+    background: #1e1e2f;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #444;
+}
+
+th {
+    background: #333;
+}
+
+.income { color: lightgreen; }
+.expense { color: orange; }
+
+.btn {
+    padding: 10px 15px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 5px;
+}
+
+.delete {
+    color: red;
+}

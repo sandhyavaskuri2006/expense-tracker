@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>💰 Finance Tracker</h1>
+
+<div class="summary">
+    <div class="card income">Income: ₹ {{ income }}</div>
+    <div class="card expense">Expense: ₹ {{ expense }}</div>
+    <div class="card balance">Balance: ₹ {{ balance }}</div>
+</div>
+
+<a class="btn" href="/add">➕ Add Transaction</a>
+
+<h2>Transaction History</h2>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Date & Time</th>
+        <th>Action</th>
+    </tr>
+
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t[1] }}</td>
+        <td>₹ {{ t[2] }}</td>
+        <td class="{{ t[3]|lower }}">{{ t[3] }}</td>
+        <td>{{ t[4] }}</td>
+        <td>{{ t[5] }}</td>
+        <td><a class="delete" href="/delete/{{ t[0] }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
